@@ -10,18 +10,19 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState, AppDispatch } from "@/redux/store";
 import { startLoading, stopLoading } from "@/redux/slice/loadingSlice";
 import { useRouter } from "next/navigation";
-import UserDetails from '@/components/partner/user-details/page';
-
 
 
 const PatientSchedule = () => {
   const [open, setOpen] = useState(false);
-  const [selectedRow, setSelectedRow] = useState<any>(null);
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
-  const allPartnerPatient = useSelector((state: RootState) => Array.isArray(state.hqPatient.allPartnerPatient) ? state.hqPatient.allPartnerPatient : []);
+  const allPartnerPatient = useSelector((state: RootState) =>
+    Array.isArray(state.hqPatient.allPartnerPatient)
+      ? state.hqPatient.allPartnerPatient
+      : []
+  );
 
-  // fetch partners list
+  // fetch patients list
   useEffect(() => {
     const fetchPartners = async () => {
       try {
@@ -37,20 +38,17 @@ const PatientSchedule = () => {
     fetchPartners();
   }, [dispatch]);
 
-
-  // keep the full row object instead of just uuid
+  // Navigate to individual patient page
   const handleOpenDetails = (row: any) => {
-    setSelectedRow(row);
-    setOpen(true);
+    router.push(`/partner/patients/${row.uuid}`);
   };
 
-
-  // Toggle modal
+  // Toggle modal for CreatePatient
   const handleModal = () => {
     setOpen((prev) => !prev);
   };
 
-  // helper to capitalize first letter 
+  // helper to capitalize first letter
   const capitalize = (str: string) =>
     str ? str.charAt(0).toUpperCase() + str.slice(1).toLowerCase() : "N/A";
 
@@ -58,7 +56,7 @@ const PatientSchedule = () => {
     {
       key: "id",
       label: "ID",
-      render: (row: any) => row.id, // keep as is
+      render: (row: any) => row.id,
     },
     {
       key: "name",
@@ -73,7 +71,7 @@ const PatientSchedule = () => {
     {
       key: "email",
       label: "Email Address",
-      render: (row: any) => row.email?.toLowerCase() || "N/A", // emails stay lowercase
+      render: (row: any) => row.email?.toLowerCase() || "N/A",
     },
     {
       key: "mobile_app_patient",
@@ -99,7 +97,6 @@ const PatientSchedule = () => {
     },
   ];
 
-
   return (
     <section className="p-4 space-y-4">
       <div className="flex justify-between items-center">
@@ -111,33 +108,21 @@ const PatientSchedule = () => {
           Add Patient
         </button>
       </div>
-      <Table 
+
+      <Table
         columns={columns}
         data={allPartnerPatient}
         handleView={(row) => handleOpenDetails(row)}
       />
 
-      {
-        open && (
-          <Modal
-            onClose={handleModal}
-            visible={open}
-          >
-            <CreatePatient
-              close={handleModal}
-            />
-          </Modal>
-        )
-      }
-
-      {/* Modal for User Details */}
-      <Modal visible={open} onClose={handleModal}>
-        {selectedRow && <UserDetails uuid={selectedRow.uuid} close={handleModal}/>}
-      </Modal>
+      {/* Modal only for creating patient */}
+      {open && (
+        <Modal onClose={handleModal} visible={open}>
+          <CreatePatient close={handleModal} />
+        </Modal>
+      )}
     </section>
   );
 };
 
 export default PatientSchedule;
-
-

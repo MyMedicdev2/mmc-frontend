@@ -44,10 +44,10 @@ const Patient = () => {
   };
 
 
-   // keep the full row object instead of just uuid
+
+  // Navigate to individual patient page
   const handleOpenDetails = (row: any) => {
-    setSelectedRow(row);
-    setOpen(true);
+    router.push(`/branch/patients/${row.uuid}`);
   };
 
   // Close modal

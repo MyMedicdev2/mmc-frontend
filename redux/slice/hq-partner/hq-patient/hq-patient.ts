@@ -74,3 +74,29 @@ export const getHqPatient = createAsyncThunk(
         }
     }
 )
+
+
+// get a partner reading
+interface GetHqPatientReadingArgs {
+    uuid: string;
+    reading: string;
+}
+
+export const getHqPatientReading = createAsyncThunk(
+    "hq-patient/getHqPatientReading",
+    async (
+        args: GetHqPatientReadingArgs,
+        thunkAPI
+    ) => {
+        const { uuid, reading } = args;
+        try {
+            const res = await axiosInstance.get(`/api/partner/${uuid}/get_all_readings/${reading}`);
+            return res.data.data; 
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue({
+                message: error.response?.message
+            });
+        }
+    }
+)
+

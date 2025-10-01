@@ -9,6 +9,15 @@ import {
 } from "./branch-patient";
 
 
+interface Address {
+  street_address: string;
+  city: string;
+  state: string;
+  zip_code: string | null;
+  country: string;
+}
+
+
 interface RmTracking {
   blood_pressure: "yes" | "no";
   blood_sugar: "yes" | "no";
@@ -16,24 +25,28 @@ interface RmTracking {
   food_log: "yes" | "no";
 }
 
-
 interface BranchPatientData {
   id: number;
-  name: string;
-  email: string;
-  phone: string;
-  sex: string;
-  dob: string;
-  country_code: string;
-  type: string;
-  created_at: string;
   user_id: number;
   uuid: string;
-  website: string;
-  status: string;
-  role: string;
-  balance: string;
-  mobile_app_patient?: string;
+  name: string;
+  email: string;
+  country_code: string;
+  phone: string;
+  last_login: string;         
+  active_status: string;
+  status: string;              
+  created_at: string;          
+  sex: string;
+  profile_picture: string;
+  date_of_birth: string;       
+  age: number;
+  special_needs: string[];
+  allergies: string[];
+  chronic_conditions: string[];
+  address: Address;
+  prescription_count: number;
+  consultation_count: number;
   rm_tracking?: RmTracking;
 }
 
