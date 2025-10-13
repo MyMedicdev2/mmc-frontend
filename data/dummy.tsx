@@ -112,6 +112,12 @@ export const partnerNav = [
         path: "/partner/patients",
         gap: false
     },
+    {
+        title: "branches",
+        icon: <CgProfile size={25}/>,
+        path: "/partner/branches",
+        gap: false
+    },
     // {
     //     title: "remote monitoring",
     //     icon: <MdOutlineCalendarMonth size={25}/>,

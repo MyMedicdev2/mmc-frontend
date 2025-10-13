@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from 'react';
 import ReactPaginate from 'react-paginate';
 import { CiSearch } from 'react-icons/ci';
-import Link from 'next/link';
 import { IoEyeOutline } from 'react-icons/io5';
 
 interface Column {
@@ -16,14 +15,14 @@ interface TableProps {
   columns?: Column[];
   itemsPerPage?: number;
   viewPath?: (id: string | number) => string;
-  handleView?: (row: any) => void; 
+  handleView?: (row: any) => void;
 }
 
 const Table: React.FC<TableProps> = ({
   data = [],
   columns = [],
   itemsPerPage = 10,
-  handleView
+  handleView,
 }) => {
   const [currentPage, setCurrentPage] = useState(0);
   const [searchTerm, setSearchTerm] = useState('');
@@ -62,16 +61,26 @@ const Table: React.FC<TableProps> = ({
       </div>
 
       {/* Table */}
-      <div className="w-full overflow-auto">
-        <table className="w-full table-auto text-sm">
+      <div
+        className="w-full overflow-auto scrollbar-hide"
+        style={{
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        <table className="min-w-full table-auto text-sm">
           <thead className="bg-[#F1F5F9] text-left">
             <tr>
               {columns.map((col) => (
-                <th key={col.key} className="py-3 px-6 font-[500] text-[#475569] uppercase">
+                <th
+                  key={col.key}
+                  className="py-3 px-6 font-[500] text-[#475569] uppercase whitespace-nowrap"
+                >
                   {col.label}
                 </th>
               ))}
-              <th className="py-3 px-6 font-[500] text-[#475569] uppercase">action</th>
+              <th className="py-3 px-6 font-[500] text-[#475569] uppercase whitespace-nowrap">
+                Action
+              </th>
             </tr>
           </thead>
           <tbody className="bg-white">
@@ -79,7 +88,10 @@ const Table: React.FC<TableProps> = ({
               currentPageData.map((item, index) => (
                 <tr key={index} className="border-t hover:bg-[#F9FAFB]">
                   {columns.map((col) => (
-                    <td key={col.key} className="py-3 px-6 text-[#334155] font-[400]">
+                    <td
+                      key={col.key}
+                      className="py-3 px-6 text-[#334155] font-[400] whitespace-nowrap"
+                    >
                       {item[col.key]}
                     </td>
                   ))}
@@ -93,11 +105,13 @@ const Table: React.FC<TableProps> = ({
                     </button>
                   </td>
                 </tr>
-
               ))
             ) : (
               <tr>
-                <td colSpan={columns.length + 1} className="text-center py-6 text-gray-400">
+                <td
+                  colSpan={columns.length + 1}
+                  className="text-center py-6 text-gray-400"
+                >
                   No data found
                 </td>
               </tr>
@@ -109,18 +123,18 @@ const Table: React.FC<TableProps> = ({
       {/* Pagination */}
       {pageCount > 1 && (
         <div className="flex justify-end px-4 py-3">
-            <ReactPaginate
-                previousLabel="← Prev"
-                nextLabel="Next →"
-                pageCount={pageCount}
-                onPageChange={handlePageChange}
-                containerClassName="flex gap-2 items-center text-sm cursor-pointer"
-                pageClassName="px-3 py-1 border rounded-md hover:bg-primary-3 hover:text-white"
-                activeClassName="bg-primary-5 text-white font-semibold"
-                previousClassName="px-3 py-1 border rounded-md hover:bg-primary-3 hover:text-white"
-                nextClassName="px-3 py-1 border rounded-md hover:bg-primary-3 hover:text-white"
-                disabledClassName="opacity-50 cursor-not-allowed"
-            />
+          <ReactPaginate
+            previousLabel="← Prev"
+            nextLabel="Next →"
+            pageCount={pageCount}
+            onPageChange={handlePageChange}
+            containerClassName="flex gap-2 items-center text-sm cursor-pointer"
+            pageClassName="px-3 py-1 border rounded-md hover:bg-primary-3 hover:text-white"
+            activeClassName="bg-primary-5 text-white font-semibold"
+            previousClassName="px-3 py-1 border rounded-md hover:bg-primary-3 hover:text-white"
+            nextClassName="px-3 py-1 border rounded-md hover:bg-primary-3 hover:text-white"
+            disabledClassName="opacity-50 cursor-not-allowed"
+          />
         </div>
       )}
     </div>
